@@ -26,8 +26,13 @@ class MicrosoftAuth(main.MicrosoftAuth):
         a url to redirect the user to the Microsoft Drive authentication
         page if they are not connected.
         """
+        user = request.env.user
+        status = user.microsoft_drive_status
+        if user.microsoft_drive_oauth2_non_interactive:
+            # Client credentials flow: no user consent is needed.
+            status = "connected"
         return {
-            "status": request.env.user.microsoft_drive_status,
+            "status": status,
             "url": request.env.user.get_drive_authentication_url(from_url=from_url),
         }
 
