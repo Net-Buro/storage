@@ -26,15 +26,6 @@ class MicrosoftService(models.AbstractModel):
         return super()._get_calendar_scope()
 
     @api.model
-    def generate_refresh_token(self, service, authorization_code):
-        _self = self
-        if service == "drive":
-            _self = self.with_context(microsoft_drive=True)
-        return super(MicrosoftService, _self).generate_refresh_token(
-            service, authorization_code
-        )
-
-    @api.model
     def _get_microsoft_tokens(self, authorize_code, service, redirect_uri):
         _self = self
         if service == "drive":
