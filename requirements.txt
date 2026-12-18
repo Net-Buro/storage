@@ -5,3 +5,8 @@ fsspec>=2025.3.0
 fsspec[s3]
 msgraphfs
 python_slugify
+# La Caseta fork: authlib>=1.7 requires cryptography>=45, which breaks the
+# pyOpenSSL shipped with Odoo 19 (Ubuntu Noble: cryptography 41/42).
+authlib<1.7
+# Odoo needs it to parse the version specifiers of external_dependencies.
+packaging
